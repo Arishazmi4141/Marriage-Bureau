@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wedding Planner</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --blue: #1a73e8;
+            --green: #00c853;
+            --dark: #222;
+            --muted: #7b7b7b;
+            --card-bg: #fff;
+            --light-blue: #e8f0fe;
+        }
+        *{box-sizing: border-box; margin: 0; padding: 0;}
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "Poppins", sans-serif;
+            color: var(--dark);
+            background: #fafafa;
+            overflow-x: hidden;
+            transition: filter 0.5s ease-in-out;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.01); }
+            100% { transform: scale(1); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            position: fixed; /* Changed to fixed for better user experience */
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            animation: fadeIn 1s ease-in-out;
+        }
+        .navbar .logo{ height: 44px; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 25px;
+            transition: color 0.3s;
+            font-size: 16px;
+        }
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+        .nav-links a.btn-login {
+            border: 2px solid var(--blue);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: var(--blue);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .nav-links a.btn-login:hover {
+            background-color: var(--blue);
+            color: #fff;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* HERO SECTION */
+        .hero-section {
+            width: 100%;
+            padding: 150px 40px 80px; /* Adjusted padding to account for fixed navbar */
+            background-color: var(--light-blue);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+            animation: fadeIn 1.5s ease-in-out;
+            gap: 40px;
+        }
+        .hero-content { 
+            position: relative; 
+            z-index: 2; 
+            max-width: 600px; 
+            animation: fadeInUp 1s ease-out 0.5s forwards; 
+            opacity: 0; 
+        }
+        .hero-content h1 { 
+            font-family: 'Playfair Display', serif;
+            font-size: 56px; 
+            font-weight: 700; 
+            line-height: 1.1; 
+            color: var(--dark);
+        }
+        .hero-content p {
+            font-size: 18px;
+            color: var(--muted);
+            margin: 20px 0 30px;
+        }
+        .hero-images {
+            display: flex;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+            animation: float 4s infinite ease-in-out, fadeIn 1s ease-out 0.8s forwards;
+            opacity: 0;
+        }
+        .hero-images img {
+            width: 250px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .hero-images .main-img {
+            transform: translateY(15px);
+        }
+        .hero-images .side-img {
+            transform: translateY(-15px);
+        }
+
+        /* STATS SECTION */
+        .stats-section {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px 20px;
+            text-align: center;
+            background-color: #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            margin-bottom: 60px;
+            animation: fadeInUp 1s ease-out 1s forwards; 
+            opacity: 0;
+            max-width: 1200px;
+            margin: 60px auto;
+            border-radius: 12px;
+        }
+        .stat-item h3 {
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--blue);
+        }
+        .stat-item p {
+            font-size: 16px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        /* SERVICES SECTION */
+        .services-section {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .services-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 50px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            background-color: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .service-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--blue);
+        }
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        .service-card p {
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+        
+        /* SPECIAL PRODUCT SECTION */
+        .special-products {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .special-products h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 50px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .product-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            text-align: left;
+        }
+        .product-item:hover {
+            transform: translateY(-5px);
+        }
+        .product-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+        .product-info {
+            padding: 15px;
+        }
+        .product-info h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        .product-info p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* PROFESSIONALS SECTION */
+        .professionals-section {
+            background-color: var(--light-blue);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .professionals-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 50px;
+        }
+        .prof-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .prof-card {
+            width: 180px;
+            text-align: center;
+        }
+        .prof-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .prof-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 15px;
+            color: var(--dark);
+        }
+        .prof-card p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* TESTIMONIALS SECTION */
+        .testimonials-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .testimonials-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 50px;
+        }
+        .testimonial-carousel {
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+        }
+        .testimonial-slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .testimonial-card {
+            min-width: 100%;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .testimonial-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .quote-icon {
+            font-size: 40px;
+            color: var(--green);
+            margin-right: 15px;
+            line-height: 1;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        .author-info {
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--blue);
+        }
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin: 0 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .carousel-dot.active {
+            background-color: var(--blue);
+        }
+
+        /* BLOG SECTION */
+        .blog-section {
+            padding: 80px 20px;
+            background-color: var(--light-blue);
+        }
+        .blog-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .blog-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .blog-post {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .blog-post:hover {
+            transform: translateY(-5px);
+        }
+        .blog-post img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .blog-content {
+            padding: 20px;
+        }
+        .blog-content h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        .blog-content p {
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a73e8, #00c853);
+            color: #fff;
+        }
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #fff;
+            color: var(--blue);
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #f0f4f7;
+            padding: 60px 20px 40px;
+            color: var(--dark);
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .footer-column {
+            flex: 1 1 200px;
+        }
+        .footer-column h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .footer-column p, .footer-column a {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+        .footer-column a:hover {
+            color: var(--blue);
+        }
+        .footer-column .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .footer-column .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        .footer-column .social-icons a:hover {
+            transform: translateY(-3px);
+            background-color: var(--blue);
+        }
+        .footer-column .social-icons svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--blue);
+            transition: fill 0.3s;
+        }
+        .footer-column .social-icons a:hover svg {
+            fill: #fff;
+        }
+
+        /* MEDIA QUERIES for RESPONSIVENESS */
+        @media (max-width: 1024px) {
+            .navbar { padding: 15px 25px; }
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 120px 20px 60px;
+            }
+            .hero-images {
+                margin-top: 40px;
+                justify-content: center;
+            }
+            .hero-images img {
+                width: 200px;
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100%;
+                background: #fff;
+                flex-direction: column;
+                justify-content: center;
+                gap: 30px;
+                box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+                transition: right 0.5s ease;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-links a {
+                margin: 0;
+                font-size: 20px;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero-content h1 { font-size: 42px; }
+            .hero-images {
+                gap: 15px;
+            }
+            .hero-images img {
+                width: 160px;
+                height: 200px;
+            }
+            .stats-section {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .services-section h2,
+            .special-products h2,
+            .professionals-section h2,
+            .testimonials-section h2,
+            .blog-section h2,
+            .cta-section h2 {
+                font-size: 32px;
+            }
+            .testimonial-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .testimonial-card img {
+                margin-bottom: 20px;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+            .footer-column .social-icons {
+                justify-content: center;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 36px; }
+            .hero-images {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-images .side-img {
+                display: none;
+            }
+            .hero-images .main-img {
+                transform: none;
+                width: 250px;
+                height: 300px;
+            }
+            .testimonial-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#"><img src="image/a-elegant-and-modern-logo-for-salmani-ni__GGDiJw2RuuoUJ9q_3Qw3w_jmEZzTmkQuSTg2YTG7PEnA.jpeg" alt="logo" class="logo"></a>
+    <nav class="nav-links">
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact" class="btn-login">Contact Us</a>
+    </nav>
+    <div class="menu-toggle" id="menu-toggle">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+</header>
+
+<main>
+<section class="hero-section">
+    <div class="hero-content">
+        <h1>Your Advanced and Number One Wedding Planner</h1>
+        <p>Your journey to the perfect wedding begins here. We offer seamless planning and expert coordination for your big day.</p>
+    </div>
+    <div class="hero-images">
+        <img src="image/ideogram-v3.0_A_wide_cinematic_banner_for_a_matrimonial_website_designed_for_the_Sulemani_Muslim_community_featur-0.jpg" alt="Wedding Couple" class="main-img">
+        <img src="image/ideogram-v3.0_A_wide_cinematic_banner_for_a_matrimonial_website_featuring_a_happy_wedding_couple_in_elegant_tradi-0.jpg" alt="Happy Couple" class="side-img">
+    </div>
+</section>
+
+<section class="stats-section animate-on-scroll">
+    <div class="stat-item">
+        <h3>1200+</h3>
+        <p>Successful Weddings</p>
+    </div>
+    <div class="stat-item">
+        <h3>1545+</h3>
+        <p>Events Managed</p>
+    </div>
+    <div class="stat-item">
+        <h3>750+</h3>
+        <p>Happy Couples</p>
+    </div>
+    <div class="stat-item">
+        <h3>265+</h3>
+        <p>Professional Partners</p>
+    </div>
+</section>
+
+<section id="services" class="services-section animate-on-scroll">
+    <h2>Complete Wedding Planning</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zM12 7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </div>
+            <h3>Venue Selection</h3>
+            <p>Find the perfect location for your special day, tailored to your budget and style.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zM12 7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </div>
+            <h3>Catering Services</h3>
+            <p>Custom menus and professional catering to delight your guests with delicious food.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zM12 7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </div>
+            <h3>Photography</h3>
+            <p>Capture every cherished moment with our network of professional photographers.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zM12 7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </div>
+            <h3>Decor & Design</h3>
+            <p>From floral arrangements to stunning decor, we bring your vision to life.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zM12 7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </div>
+            <h3>Makeup Artist</h3>
+            <p>Professional makeup artists to ensure you look your absolute best on your day.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zM12 7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </div>
+            <h3>Invitation</h3>
+            <p>Create elegant and custom invitations that reflect your unique style.</p>
+        </div>
+    </div>
+</section>
+
+<section class="special-products animate-on-scroll">
+    <h2>Special Product For You</h2>
+    <div class="product-grid">
+        <div class="product-item">
+            <img src="image/0728ec78ab7714e94b742dbfb0e0f029.jpg" alt="Bridal Gown">
+            <div class="product-info">
+                <h3>Bridal Gown</h3>
+                <p>Starting at $1500</p>
+            </div>
+        </div>
+        <div class="product-item">
+            <img src="image/45219614c4ae79cbdb2eb26d3b0816e0.jpg" alt="Bridal Flower">
+            <div class="product-info">
+                <h3>Bridal Flower</h3>
+                <p>Starting at $100</p>
+            </div>
+        </div>
+        <div class="product-item">
+            <img src="image/0e9948e8b4f8190b56188541bc5c6824.jpg" alt="Wedding Photography">
+            <div class="product-info">
+                <h3>Wedding Photography</h3>
+                <p>Starting at $2500</p>
+            </div>
+        </div>
+        <div class="product-item">
+            <img src="image/c27bff091f050b2b29e80bb6e0ac26b0.jpg" alt="Wedding Cake">
+            <div class="product-info">
+                <h3>Wedding Cake</h3>
+                <p>Starting at $500</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="professionals-section animate-on-scroll">
+    <h2>Meet The Professionals</h2>
+    <div class="prof-grid">
+        <div class="prof-card">
+            <img src="image/WhatsApp Image 2025-05-07 at 9.23.27 PM.jpeg" alt="Expert 1">
+            <h3>Shekhar Rawat</h3>
+            <p>Wedding Planner</p>
+        </div>
+        <div class="prof-card">
+            <img src="image/28d68d9703e66efb9ebe75bc2fe01a07.jpg" alt="Expert 2">
+            <h3>Jane Smith</h3>
+            <p>Catering Expert</p>
+        </div>
+        <div class="prof-card">
+            <img src="image/7329b8c7223bb27178da82a7972414dd.jpg" alt="Expert 3">
+            <h3>Alex Johnson</h3>
+            <p>Photographer</p>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials-section animate-on-scroll">
+    <h2>Our Happy Couples' Feedback</h2>
+    <div class="testimonial-carousel">
+        <div class="testimonial-slider">
+            <div class="testimonial-card">
+                <img src="image/ideogram-v3.0_A_wide_cinematic_banner_for_a_matrimonial_website_designed_for_the_Sulemani_Muslim_community_featur-0.jpg" alt="Couple 1">
+                <div>
+                    <span class="quote-icon">"</span>
+                    <p>Working with this team was an absolute delight! They handled every detail with such professionalism and care, making our wedding day perfect. Highly recommended!</p>
+                    <div class="author-info">- Sarah & Mark</div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <img src="image/ideogram-v3.0_A_wide_cinematic_banner_for_a_matrimonial_website_featuring_a_happy_wedding_couple_in_elegant_tradi-0.jpg" alt="Couple 2">
+                <div>
+                    <span class="quote-icon">"</span>
+                    <p>Our dream wedding came to life because of their amazing team. They were so creative and organized, and every moment was magical. Thank you for everything!</p>
+                    <div class="author-info">- Emily & James</div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <img src="image/ideogram-v3.0_A_wide_cinematic_banner_for_a_matrimonial_website_showcasing_a_beautiful_Indian_wedding_couple_in_t-0.jpg" alt="Couple 3">
+                <div>
+                    <span class="quote-icon">"</span>
+                    <p>They exceeded all our expectations! The planning process was stress-free, and the final result was beyond beautiful. We couldn't be happier with our special day.</p>
+                    <div class="author-info">- Jessica & David</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="carousel-dots">
+        <div class="carousel-dot active" data-index="0"></div>
+        <div class="carousel-dot" data-index="1"></div>
+        <div class="carousel-dot" data-index="2"></div>
+    </div>
+</section>
+
+<section id="blog" class="blog-section animate-on-scroll">
+    <h2>Read Our Latest News & Blog</h2>
+    <div class="blog-grid">
+        <div class="blog-post">
+            <img src="image/ideogram-v3.0_A_wide_cinematic_banner_for_a_matrimonial_website_showing_a_happy_wedding_couple_in_elegant_traditi-0.jpg" alt="Blog Post 1">
+            <div class="blog-content">
+                <h3>Top 5 Wedding Decor Trends for 2025</h3>
+                <p>Discover the latest styles and ideas to make your wedding stand out...</p>
+            </div>
+        </div>
+        <div class="blog-post">
+            <img src="image/ideogram-v3.0_A_wide_cinematic_banner_for_a_matrimonial_website_showcasing_a_beautiful_Indian_wedding_couple_in_t-0.jpg" alt="Blog Post 2">
+            <div class="blog-content">
+                <h3>How to Choose the Perfect Wedding Venue</h3>
+                <p>A comprehensive guide to help you find the ideal location for your celebration...</p>
+            </div>
+        </div>
+        <div class="blog-post">
+            <img src="image/ideogram-v3.0_A_wide_cinematic_banner_for_a_matrimonial_website_designed_for_the_Sulemani_Muslim_community_featur-0.jpg" alt="Blog Post 3">
+            <div class="blog-content">
+                <h3>The Ultimate Wedding Planning Checklist</h3>
+                <p>From booking vendors to finalizing details, our checklist has you covered...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="cta-section animate-on-scroll">
+    <h2>Are You Ready to Plan a Special Day?</h2>
+    <p>Let's turn your dream wedding into a reality. Contact us today to get started!</p>
+    <a href="#" class="cta-button">Plan Your Wedding</a>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-column">
+            <h4>ABOUT US</h4>
+            <p>We are a dedicated team of professional wedding planners committed to making your special day a perfect memory.</p>
+        </div>
+        <div class="footer-column">
+            <h4>COMPANY</h4>
+            <a href="#about">About Us</a>
+            <a href="#">Career</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <div class="footer-column">
+            <h4>HELP</h4>
+            <a href="#">FAQs</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Support</a>
+        </div>
+        <div class="footer-column">
+            <h4>FOLLOW US</h4>
+            <div class="social-icons">
+                <a href="#"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.46 6.07a4.91 4.91 0 01-1.3.4v.1a4.92 4.92 0 01-4.9-4.9c0-.2.03-.4.07-.6A4.91 4.91 0 0115 1c.5 0 1 .1 1.4.2a4.93 4.93 0 013.7 3.7c.2.4.2 1 .1 1.5zm-2.4-3.1a2.89 2.89 0 00-2.9 2.9c0 .2.03.4.07.6a2.89 2.89 0 002.9-2.9c0-.2-.03-.4-.07-.6z"/></svg></a>
+                <a href="#"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.2 5.8c.6 0 1.1.5 1.1 1.1s-.5 1.1-1.1 1.1-1.1-.5-1.1-1.1.5-1.1 1.1-1.1zM12 6.8c-2.4 0-4.4 2-4.4 4.4s2 4.4 4.4 4.4 4.4-2 4.4-4.4-2-4.4-4.4-4.4zm0 6.6c-1.2 0-2.2-.9-2.2-2.2s.9-2.2 2.2-2.2 2.2.9 2.2 2.2-.9 2.2-2.2 2.2z"/></svg></a>
+                <a href="#"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zM12 7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></a>
+                <a href="#"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zM12 7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Added for responsive header ---
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        // --- End of new header logic ---
+
+        // Scroll Animations
+        const animatedElements = document.querySelectorAll('.animate-on-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    observer.unobserve(entry.target); // Optional: Unobserve after animating once
+                }
+            });
+        }, {
+            threshold: 0.2
+        });
+        animatedElements.forEach(el => observer.observe(el));
+
+        // Testimonial Carousel
+        const carousel = document.querySelector('.testimonial-slider');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+        
+        function updateCarousel() {
+            const cardWidth = document.querySelector('.testimonial-card').offsetWidth;
+            carousel.style.transform = `translateX(${-currentSlide * cardWidth}px)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[currentSlide].classList.add('active');
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentSlide = parseInt(dot.dataset.index);
+                updateCarousel();
+            });
+        });
+        
+        // Auto-slide functionality
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % dots.length;
+            updateCarousel();
+        }, 5000);
+
+        // Update carousel on window resize to fix position
+        window.addEventListener('resize', updateCarousel);
+    });
+</script>
+
+</body>
+</html>
